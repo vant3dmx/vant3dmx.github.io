@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catálogo · Vant Impresión 3D</title>
+<meta name="description" content="Catálogo de piezas impresas en 3D. Haz tu pedido y recibe la cotización por WhatsApp.">
+<meta property="og:title" content="Catálogo · Vant Impresión 3D">
+<meta property="og:image" content="https://vant3dmx.github.io/logo.png">
+<meta name="theme-color" content="#05070b">
+<link rel="icon" href="logo.png">
+<style>
+:root{--ac:#1FA6E6;--bg:#0B0E13;--sf:#141A22;--sf2:#1B232E;--ln:#253041;--tx:#EEF2F6;--mu:#8D9AAB;--wa:#1d8f4e;--ok:#3DBE7A;--wn:#E8A33D}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{display:flex;align-items:center;gap:14px;padding:16px 20px;background:#05070b;border-bottom:4px solid var(--ac)}
+header img{width:56px;height:56px;border-radius:50%}
+header a{color:inherit;text-decoration:none}
+h1{font:600 22px/1.1 "Bahnschrift","Arial Narrow",sans-serif;margin:0}
+header p{margin:3px 0 0;color:var(--mu);font-size:13.5px}
+main{max-width:1000px;margin:0 auto;padding:20px}
+h2{font:600 22px "Bahnschrift","Arial Narrow",sans-serif;margin:0 0 12px}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.c{background:var(--sf);border:1px solid var(--ln);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.c img,.c .ph{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--sf2);display:block}
+.c .ph{background:var(--sf2) url(logo.png) center/76px no-repeat;background-blend-mode:luminosity}
+.c .b{padding:12px;display:flex;flex-direction:column;gap:4px;flex:1}
+.c b{font:600 17px/1.2 "Bahnschrift","Arial Narrow",sans-serif}
+.pr{color:var(--ac);font-weight:700;font-size:19px}
+.mu{color:var(--mu);font-size:13.5px;margin:0}
+.tag{display:inline-block;width:max-content;font-size:12px;color:var(--ok);border:1px solid var(--ok);border-radius:10px;padding:1px 8px}
+button{font:inherit;cursor:pointer}
+.c button{margin-top:auto;padding:10px;border-radius:8px;border:1px solid var(--ln);background:var(--sf2);color:var(--tx);font-weight:600}
+.c button:hover{border-color:var(--ac)}
+.empty{border:1px dashed var(--ln);border-radius:12px;padding:22px;text-align:center;color:var(--mu)}
+form{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:18px;margin-top:26px}
+label{display:block;font-size:13.5px;color:var(--mu);margin-bottom:12px}
+input,select,textarea{display:block;width:100%;margin-top:4px;padding:11px;border-radius:8px;border:1px solid var(--ln);background:var(--bg);color:var(--tx);font:inherit}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.al{color:var(--wn);font-size:14px;min-height:20px;margin:0 0 10px}
+.send{display:block;width:100%;background:var(--wa);color:#fff;border:0;border-radius:10px;padding:14px;font-weight:700;font-size:16px}
+footer{text-align:center;color:var(--mu);font-size:13px;padding:24px 16px 34px}
+footer a{color:var(--ac)}
+@media (max-width:520px){.row2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><a href="./"><img src="logo.png" alt=""></a><div><a href="./"><h1>Vant Impresión 3D</h1></a><p id="zona">Entregas en Huehuetoca, Atotonilco y alrededores</p></div></header>
+<main>
+  <h2>Catálogo</h2>
+  <div class="g" id="g"></div>
+  <div class="empty" id="vacio" hidden>Estamos actualizando el catálogo. Mientras tanto, cuéntanos qué necesitas en el formulario o por WhatsApp.</div>
+
+  <form id="f">
+    <h2>Haz tu pedido</h2>
+    <p class="mu" style="margin-bottom:14px">Al enviar se abre WhatsApp con tu pedido ya escrito. Te respondemos con precio y fecha de entrega.</p>
+    <label>Tu nombre<input id="n" required maxlength="80" autocomplete="name"></label>
+    <label>Qué necesitas<select id="p"></select></label>
+    <label id="dw" hidden>Describe la pieza<input id="d" maxlength="140" placeholder="Ej. llavero con nombre, tapa de licuadora"></label>
+    <div class="row2">
+      <label>Piezas<input id="q" type="number" min="1" value="1" inputmode="numeric"></label>
+      <label>Entrega<select id="z"></select></label>
+    </div>
+    <label>Medidas aproximadas y para qué la usarás (piezas especiales)<textarea id="m" rows="3" maxlength="300"></textarea></label>
+    <p class="al" id="al"></p>
+    <button class="send" type="submit">Enviar pedido por WhatsApp</button>
+    <p class="mu" style="margin-top:10px">Si es una pieza especial, adjunta una foto en el chat de WhatsApp.</p>
+  </form>
+</main>
+<footer><a href="./">Volver al inicio</a> · Pago en efectivo o transferencia</footer>
+<script>
+"use strict";
+var D = { wa: "5217732675646", zona: "Huehuetoca, Atotonilco y alrededores", zonas: ["Recoge en punto de entrega", "Quma, Huehuetoca", "Huehuetoca centro", "Atotonilco de Tula"], minLote: 20, prods: [] };
+var $ = function (i) { return document.getElementById(i); };
+var mx = function (v) { return "$" + Number(v).toLocaleString("es-MX", { maximumFractionDigits: 2 }); };
+
+function render() {
+  var g = $("g"), p = $("p"), z = $("z");
+  g.innerHTML = ""; p.innerHTML = ""; z.innerHTML = "";
+  $("zona").textContent = "Entregas en " + D.zona;
+  $("vacio").hidden = D.prods.length > 0;
+  D.prods.forEach(function (x, i) {
+    var c = document.createElement("div"); c.className = "c";
+    if (x.f) { var im = document.createElement("img"); im.src = x.f; im.alt = x.n; im.loading = "lazy"; c.appendChild(im); }
+    else { var ph = document.createElement("span"); ph.className = "ph"; c.appendChild(ph); }
+    var b = document.createElement("div"); b.className = "b";
+    var t = document.createElement("b"); t.textContent = x.n; b.appendChild(t);
+    var pr = document.createElement("span"); pr.className = "pr"; pr.textContent = mx(x.p) + (x.min > 1 ? " c/u" : ""); b.appendChild(pr);
+    var d = document.createElement("p"); d.className = "mu"; d.textContent = (x.min > 1 ? "Desde " + x.min + " piezas. " : "") + (x.d || ""); b.appendChild(d);
+    if (x.st > 0) { var tg = document.createElement("span"); tg.className = "tag"; tg.textContent = "Disponible ya"; b.appendChild(tg); }
+    var btn = document.createElement("button"); btn.type = "button"; btn.textContent = "Pedir";
+    btn.onclick = function () { p.value = String(i); sync(); $("f").scrollIntoView({ behavior: "smooth" }); $("n").focus({ preventScroll: true }); };
+    b.appendChild(btn); c.appendChild(b); g.appendChild(c);
+    var o = document.createElement("option"); o.value = String(i); o.textContent = x.n + " (" + mx(x.p) + ")"; p.appendChild(o);
+  });
+  [["per", "Personalizado (nombre, logo, color)"], ["esp", "Pieza especial a tu medida"]].forEach(function (a) {
+    var o = document.createElement("option"); o.value = a[0]; o.textContent = a[1]; p.appendChild(o);
+  });
+  D.zonas.forEach(function (n) { var o = document.createElement("option"); o.textContent = n; z.appendChild(o); });
+  sync();
+}
+function prod() { return D.prods[Number($("p").value)] && /^\d+$/.test($("p").value) ? D.prods[Number($("p").value)] : null; }
+function sync() {
+  var x = prod(), q = $("q"), a = $("al");
+  $("dw").hidden = !!x;
+  if (x) { q.min = x.min; if (+q.value < x.min) q.value = x.min; a.textContent = x.min > 1 ? "Este producto se vende desde " + x.min + " piezas." : ""; }
+  else { q.min = 1; a.textContent = $("p").value === "per" ? "Las piezas personalizadas económicas se hacen en lotes desde " + D.minLote + " piezas." : "Escribe medidas aproximadas y manda una foto en WhatsApp."; }
+}
+$("p").onchange = sync;
+$("f").onsubmit = function (e) {
+  e.preventDefault();
+  var x = prod(), q = Math.max(1, Math.round(+$("q").value || 1)), med = $("m").value.trim();
+  if (x && q < x.min) { $("al").textContent = "El mínimo para este producto es " + x.min + " piezas."; return; }
+  if (!x && $("p").value === "esp" && !med) { $("al").textContent = "Escribe las medidas aproximadas para poder cotizar."; $("m").focus(); return; }
+  var t = "Hola VANT, quiero hacer un pedido desde el catálogo:" +
+    "\nNombre: " + $("n").value.trim() +
+    "\nProducto: " + (x ? x.n + " (" + mx(x.p) + " c/u)" : ($("p").value === "esp" ? "Pieza especial" : "Personalizado") + ($("d").value.trim() ? ": " + $("d").value.trim() : "")) +
+    "\nPiezas: " + q +
+    (med ? "\nDetalles: " + med : "") +
+    "\nEntrega: " + $("z").value;
+  window.open("https://wa.me/" + D.wa + "?text=" + encodeURIComponent(t), "_blank", "noopener");
+};
+render();
+fetch("productos.json?v=" + Date.now(), { cache: "no-store" })
+  .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+  .then(function (j) { if (j && Array.isArray(j.prods)) { D = Object.assign(D, j); render(); } })
+  .catch(function () { /* sin archivo de productos: se queda el formulario */ });
+</script>
+</body>
+</html>
