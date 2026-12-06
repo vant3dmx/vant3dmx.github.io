@@ -98,6 +98,8 @@ footer a{color:var(--ac)}
     <div class="bar" id="barw"><i id="bar"></i></div>
     <p class="fecha" id="fecha" hidden></p>
     <label>Tu nombre<input id="n" maxlength="80" autocomplete="name" placeholder="Para saber a quién entregar"></label>
+    <label>¿Cómo nos encontraste? <span style="opacity:.7">(opcional)</span><select id="ori">
+      <option value="">Elige una opción</option><option>Página de Facebook</option><option>Grupo de Facebook</option><option>Instagram</option><option>TikTok</option><option>Etiqueta / QR</option><option>Recomendado</option><option>Otro</option></select></label>
     <p class="al" id="al" role="status"></p>
     <button class="send" type="submit" id="send">Enviar pedido por WhatsApp</button>
     <p class="mu" style="margin-top:10px">Se abre WhatsApp con tu pedido escrito. Te confirmamos existencias, el total y la hora de entrega. Pagas en efectivo o transferencia.</p>
@@ -126,6 +128,14 @@ var $ = function (i) { return document.getElementById(i); };
 var mx = function (v) { return "$" + Math.round(Number(v)).toLocaleString("es-MX"); };
 var MES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
 var OTRO = "Otro lugar (lo acordamos por WhatsApp)";
+/* Estadísticas de la página (GoatCounter): solo cuenta clics, sin datos de la persona */
+function ev(path, title) { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: path, title: title || path, event: true }); } catch (e) {} }
+function slug(t) { return String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
+function cargaGC(code) {
+  if (!code || !/^[a-z0-9-]+$/.test(code) || document.getElementById("gc")) return;
+  var sc = document.createElement("script"); sc.id = "gc"; sc.async = true; sc.src = "https://gc.zgo.at/count.js";
+  sc.setAttribute("data-goatcounter", "https://" + code + ".goatcounter.com/count"); document.head.appendChild(sc);
+}
 function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
 
 /* Mismas reglas que el ERP: combos, entrega gratis y domingo */
@@ -198,7 +208,7 @@ function render() {
     var o = el("output", "", "0"); o.id = "o" + i; o.setAttribute("aria-live", "polite");
     var p = el("button", "", "+"); p.type = "button"; p.setAttribute("aria-label", "Agregar un " + x.n);
     m.onclick = function () { var mn = Math.max(1, x.min || 1); Q[i] = (Q[i] || 0) <= mn ? 0 : Q[i] - 1; upd(); };
-    p.onclick = function () { var mn = Math.max(1, x.min || 1); Q[i] = (Q[i] || 0) ? Q[i] + 1 : mn; upd(); };
+    p.onclick = function () { var mn = Math.max(1, x.min || 1); if (!Q[i]) ev("agregar-" + slug(x.n), "Agregó " + x.n); Q[i] = (Q[i] || 0) ? Q[i] + 1 : mn; upd(); };
     s.appendChild(m); s.appendChild(o); s.appendChild(p); b.appendChild(s);
     c.appendChild(b); g.appendChild(c);
   });
@@ -257,11 +267,14 @@ $("f").onsubmit = function (e) {
   t += "\nEntrega: " + v.z.n + (v.z.c < 0 ? "" : ", " + (v.env ? mx(v.env) : "gratis"));
   t += "\nTotal: " + mx(v.tot) + (v.z.c < 0 ? " más entrega" : "");
   t += "\nDía: " + fDom(v.fecha) + (v.stock ? " (en existencia)" : " (sobre pedido)");
+  if ($("ori").value) t += "\nNos conoció por: " + $("ori").value;
+  ev("pedido-enviado", "Envió pedido de " + v.pz + " piezas");
   window.open("https://wa.me/" + D.wa + "?text=" + encodeURIComponent(t), "_blank", "noopener");
 };
 $("esp").onclick = function () {
   var m = $("m").value.trim();
   if (!m) { $("m").focus(); return; }
+  ev("cotizar-medida", "Pidió cotización a la medida");
   var t = "Hola VANT, quiero cotizar una pieza a mi medida" + ($("n").value.trim() ? " (soy " + $("n").value.trim() + ")" : "") + ":\n" + m;
   window.open("https://wa.me/" + D.wa + "?text=" + encodeURIComponent(t), "_blank", "noopener");
 };
@@ -274,7 +287,7 @@ fetch("productos.json?v=" + Date.now(), { cache: "no-store" })
     if (Array.isArray(j.zonas)) j.zonas = j.zonas.map(function (z) { return typeof z === "string" ? { n: z, c: 0 } : { n: z.n, c: Number(z.c) || 0 }; }).filter(function (z) { return z.n; });
     if (j.zonas && !j.zonas.length) delete j.zonas;
     ["minPed", "gratis", "minLote"].forEach(function (k) { if (j[k] == null || isNaN(Number(j[k]))) delete j[k]; else j[k] = Number(j[k]); });
-    D = Object.assign(D, j); Q = {}; render();
+    D = Object.assign(D, j); Q = {}; render(); cargaGC(j.gc);
   })
   .catch(function () { /* sin productos.json: queda el formulario de pieza a tu medida */ });
 </script>
