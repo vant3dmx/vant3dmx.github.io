@@ -4,129 +4,279 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Catálogo · Vant Impresión 3D</title>
-<meta name="description" content="Catálogo de piezas impresas en 3D. Haz tu pedido y recibe la cotización por WhatsApp.">
+<meta name="description" content="Catálogo de piezas impresas en 3D. Arma tu pedido, elige tu punto de entrega y envíalo por WhatsApp.">
 <meta property="og:title" content="Catálogo · Vant Impresión 3D">
 <meta property="og:image" content="https://vant3dmx.github.io/logo.png">
 <meta name="theme-color" content="#05070b">
 <link rel="icon" href="logo.png">
 <style>
-:root{--ac:#1FA6E6;--bg:#0B0E13;--sf:#141A22;--sf2:#1B232E;--ln:#253041;--tx:#EEF2F6;--mu:#8D9AAB;--wa:#1d8f4e;--ok:#3DBE7A;--wn:#E8A33D}
+:root{--ac:#1FA6E6;--bg:#0B0E13;--sf:#141A22;--sf2:#1B232E;--ln:#253041;--tx:#EEF2F6;--mu:#8D9AAB;--wa:#1d8f4e;--ok:#3DBE7A;--wn:#E8A33D;
+  --fd:"Bahnschrift","DIN Alternate","Barlow Semi Condensed","Arial Narrow",sans-serif}
 *{box-sizing:border-box}[hidden]{display:none!important}
 html,body{margin:0}
-body{background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:84px}
 header{display:flex;align-items:center;gap:14px;padding:16px 20px;background:#05070b;border-bottom:4px solid var(--ac)}
 header img{width:56px;height:56px;border-radius:50%}
 header a{color:inherit;text-decoration:none}
-h1{font:600 22px/1.1 "Bahnschrift","Arial Narrow",sans-serif;margin:0}
+h1{font:600 22px/1.1 var(--fd);margin:0}
 header p{margin:3px 0 0;color:var(--mu);font-size:13.5px}
 main{max-width:1000px;margin:0 auto;padding:20px}
-h2{font:600 22px "Bahnschrift","Arial Narrow",sans-serif;margin:0 0 12px}
-.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+h2{font:600 22px var(--fd);margin:0 0 12px}
+h3{font:600 18px var(--fd);margin:0 0 8px}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+button{font:inherit;cursor:pointer;color:inherit}
+
+/* Reglas: tres datos que el cliente necesita antes de elegir */
+.reglas{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 18px}
+.reglas div{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:12px 14px}
+.reglas b{display:block;font:600 19px/1.15 var(--fd);color:var(--ac)}
+.reglas span{font-size:13.5px;color:var(--mu)}
+.combo{border:1px solid var(--ac);background:rgba(31,166,230,.08);border-radius:12px;padding:12px 14px;margin:0 0 16px}
+.combo b{font:600 17px var(--fd)}
+.combo p{margin:4px 0 0;font-size:14px;color:#C9D2DD}
+
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px}
 .c{background:var(--sf);border:1px solid var(--ln);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.c.on{border-color:var(--ac)}
 .c img,.c .ph{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--sf2);display:block}
-.c .ph{background:var(--sf2) url(logo.png) center/76px no-repeat;background-blend-mode:luminosity}
+.c .ph{background:var(--sf2) url(logo.png) center/76px no-repeat}
 .c .b{padding:12px;display:flex;flex-direction:column;gap:4px;flex:1}
-.c b{font:600 17px/1.2 "Bahnschrift","Arial Narrow",sans-serif}
+.c .nm{font:600 17px/1.2 var(--fd)}
 .pr{color:var(--ac);font-weight:700;font-size:19px}
 .mu{color:var(--mu);font-size:13.5px;margin:0}
-.tag{display:inline-block;width:max-content;font-size:12px;color:var(--ok);border:1px solid var(--ok);border-radius:10px;padding:1px 8px}
-button{font:inherit;cursor:pointer}
-.c button{margin-top:auto;padding:10px;border-radius:8px;border:1px solid var(--ln);background:var(--sf2);color:var(--tx);font-weight:600}
-.c button:hover{border-color:var(--ac)}
+.tag{display:inline-block;width:max-content;font-size:12px;border-radius:10px;padding:1px 8px;border:1px solid currentColor}
+.tag.ya{color:var(--ok)}.tag.ped{color:var(--mu)}
+.step{display:flex;align-items:center;margin-top:auto;padding-top:8px;gap:0}
+.step button{width:44px;height:42px;border:1px solid var(--ln);background:var(--sf2);font-size:20px;line-height:1}
+.step button:first-child{border-radius:8px 0 0 8px}.step button:last-child{border-radius:0 8px 8px 0}
+.step button:hover{border-color:var(--ac)}
+.step output{flex:1;height:42px;display:grid;place-items:center;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);font-weight:700}
 .empty{border:1px dashed var(--ln);border-radius:12px;padding:22px;text-align:center;color:var(--mu)}
-form{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:18px;margin-top:26px}
+
+form,.esp{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:18px;margin-top:26px}
 label{display:block;font-size:13.5px;color:var(--mu);margin-bottom:12px}
 input,select,textarea{display:block;width:100%;margin-top:4px;padding:11px;border-radius:8px;border:1px solid var(--ln);background:var(--bg);color:var(--tx);font:inherit}
-:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lin span:last-child{white-space:nowrap}
+.lin{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--ln);font-size:15px}
+.lin.t{border:0;font:600 20px var(--fd);padding-top:10px}
+.lin .ok{color:var(--ok)}
+.meta{margin:14px 0 6px;font-size:14px}
+.bar{height:8px;border-radius:4px;background:var(--sf2);overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;background:var(--ok);transition:width .25s}
+.fecha{background:var(--sf2);border-radius:10px;padding:10px 12px;margin:0 0 14px;font-size:14.5px}
+.fecha b{font-family:var(--fd);font-size:16px}
 .al{color:var(--wn);font-size:14px;min-height:20px;margin:0 0 10px}
 .send{display:block;width:100%;background:var(--wa);color:#fff;border:0;border-radius:10px;padding:14px;font-weight:700;font-size:16px}
+.send:disabled{background:var(--sf2);color:var(--mu);cursor:not-allowed}
+.sec{display:block;width:100%;background:var(--sf2);border:1px solid var(--ln);border-radius:10px;padding:12px;font-weight:600;margin-top:6px}
+
+/* Barra fija con el carrito en celular */
+.cart{position:fixed;left:0;right:0;bottom:0;background:#05070b;border-top:1px solid var(--ln);padding:10px 16px;display:flex;align-items:center;gap:12px;z-index:5}
+.cart span{flex:1;font-size:14.5px}
+.cart b{font:600 18px var(--fd)}
+.cart button{background:var(--ac);color:#04121b;border:0;border-radius:10px;padding:11px 16px;font-weight:700}
 footer{text-align:center;color:var(--mu);font-size:13px;padding:24px 16px 34px}
 footer a{color:var(--ac)}
-@media (max-width:520px){.row2{grid-template-columns:1fr}}
+@media (max-width:620px){.reglas{grid-template-columns:1fr}.reglas div{display:flex;align-items:baseline;gap:10px}.reglas b{font-size:17px;min-width:76px}}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
 </style>
 </head>
 <body>
-<header><a href="./"><img src="logo.png" alt=""></a><div><a href="./"><h1>Vant Impresión 3D</h1></a><p id="zona">Entregas en Huehuetoca, Atotonilco y alrededores</p></div></header>
+<header><a href="./"><img src="logo.png" alt="Inicio"></a><div><a href="./"><h1>Vant Impresión 3D</h1></a><p id="zona">Entregas en Huehuetoca, Atotonilco y alrededores</p></div></header>
 <main>
   <h2>Catálogo</h2>
+  <div class="reglas" id="reglas"></div>
+  <div id="combos"></div>
   <div class="g" id="g"></div>
-  <div class="empty" id="vacio" hidden>Estamos actualizando el catálogo. Mientras tanto, cuéntanos qué necesitas en el formulario o por WhatsApp.</div>
+  <div class="empty" id="vacio" hidden>Estamos actualizando el catálogo. Mientras tanto, pídenos tu pieza por WhatsApp.</div>
 
-  <form id="f">
-    <h2>Haz tu pedido</h2>
-    <p class="mu" style="margin-bottom:14px">Al enviar se abre WhatsApp con tu pedido ya escrito. Te respondemos con precio y fecha de entrega.</p>
-    <label>Tu nombre<input id="n" required maxlength="80" autocomplete="name"></label>
-    <label>Qué necesitas<select id="p"></select></label>
-    <label id="dw" hidden>Describe la pieza<input id="d" maxlength="140" placeholder="Ej. llavero con nombre, tapa de licuadora"></label>
-    <div class="row2">
-      <label>Piezas<input id="q" type="number" min="1" value="1" inputmode="numeric"></label>
-      <label>Entrega<select id="z"></select></label>
-    </div>
-    <label>Medidas aproximadas y para qué la usarás (piezas especiales)<textarea id="m" rows="3" maxlength="300"></textarea></label>
-    <p class="al" id="al"></p>
-    <button class="send" type="submit">Enviar pedido por WhatsApp</button>
-    <p class="mu" style="margin-top:10px">Si es una pieza especial, adjunta una foto en el chat de WhatsApp.</p>
+  <form id="f" novalidate>
+    <h2>Tu pedido</h2>
+    <div id="lineas"><p class="mu">Elige tus piezas con los botones + del catálogo.</p></div>
+    <label style="margin-top:14px">Punto de entrega<select id="z"></select></label>
+    <p class="meta" id="meta"></p>
+    <div class="bar" id="barw"><i id="bar"></i></div>
+    <p class="fecha" id="fecha" hidden></p>
+    <label>Tu nombre<input id="n" maxlength="80" autocomplete="name" placeholder="Para saber a quién entregar"></label>
+    <p class="al" id="al" role="status"></p>
+    <button class="send" type="submit" id="send">Enviar pedido por WhatsApp</button>
+    <p class="mu" style="margin-top:10px">Se abre WhatsApp con tu pedido escrito. Te confirmamos existencias, el total y la hora de entrega. Pagas en efectivo o transferencia.</p>
   </form>
+
+  <section class="esp" aria-labelledby="t-esp">
+    <h3 id="t-esp">¿Buscas algo a tu medida?</h3>
+    <p class="mu" style="margin-bottom:12px">Nombres, logos, recuerdos para eventos o refacciones. Te cotizamos por WhatsApp; las piezas personalizadas se entregan el domingo siguiente a tu anticipo, y las económicas (menos de $100 c/u) se hacen desde <span id="lote">20</span> piezas.</p>
+    <label>Qué necesitas<textarea id="m" rows="3" maxlength="300" placeholder="Ej. 30 llaveros con nombre para XV años, o la tapa de mi licuadora de 8 cm"></textarea></label>
+    <button class="sec" type="button" id="esp">Cotizar por WhatsApp</button>
+    <p class="mu" style="margin-top:8px">Si es una refacción, manda una foto con una regla o cinta métrica en el chat.</p>
+  </section>
 </main>
-<footer><a href="./">Volver al inicio</a> · Pago en efectivo o transferencia</footer>
+<div class="cart" id="cart" hidden><span id="cartTxt"></span><button type="button" id="cartGo">Ver pedido</button></div>
+<footer><a href="./">Volver al inicio</a></footer>
 <script>
 "use strict";
-var D = { wa: "5217732675646", zona: "Huehuetoca, Atotonilco y alrededores", zonas: ["Recoge en punto de entrega", "Quma, Huehuetoca", "Huehuetoca centro", "Atotonilco de Tula"], minLote: 20, prods: [] };
+var D = {
+  wa: "5217732675646", zona: "Huehuetoca, Atotonilco y alrededores", minLote: 20, minPed: 100, gratis: 200,
+  zonas: [{ n: "Senderos del Pedregal", c: 0 }, { n: "Puente de entrada de El Pedregal", c: 0 }, { n: "Entrada de Real Castilla", c: 0 },
+    { n: "Huehuetoca Centro (Quiosco Municipal)", c: 25 }, { n: "Plaza Cañada (Santa Teresa)", c: 25 }, { n: "Gasolinera Pemex, carretera Jorobas–Tula", c: 40 }],
+  cols: [], prods: []
+};
+var Q = {};      /* cantidades por índice de producto */
 var $ = function (i) { return document.getElementById(i); };
-var mx = function (v) { return "$" + Number(v).toLocaleString("es-MX", { maximumFractionDigits: 2 }); };
+var mx = function (v) { return "$" + Math.round(Number(v)).toLocaleString("es-MX"); };
+var MES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+var OTRO = "Otro lugar (lo acordamos por WhatsApp)";
+function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+
+/* Mismas reglas que el ERP: combos, entrega gratis y domingo */
+function combo(lines) {
+  var disc = 0, det = [];
+  (D.cols || []).forEach(function (c) {
+    var tiers = (c.p || []).filter(function (t) { return t.q >= 2 && t.p > 0; }).sort(function (a, b) { return b.q - a.q; });
+    if (!tiers.length) return;
+    var pcs = [];
+    lines.forEach(function (l) { if (l.col === c.id) for (var k = 0; k < l.q; k++) pcs.push(l.p); });
+    pcs.sort(function (a, b) { return b - a; });
+    var i = 0, d = 0;
+    while (pcs.length - i >= 2) {
+      var t = null; for (var j = 0; j < tiers.length; j++) if (tiers[j].q <= pcs.length - i) { t = tiers[j]; break; }
+      if (!t) break;
+      var s = pcs.slice(i, i + t.q).reduce(function (a, b) { return a + b; }, 0);
+      if (s > t.p) d += s - t.p;
+      i += t.q;
+    }
+    if (d > 0) { disc += d; det.push({ n: c.n, d: d }); }
+  });
+  return { disc: disc, det: det };
+}
+function domingo(semanas) { var d = new Date(); var n = (7 - d.getDay()) % 7; if (n === 0) n = 7; d.setDate(d.getDate() + n + 7 * semanas); return d; }
+function fDom(d) { return "domingo " + d.getDate() + " de " + MES[d.getMonth()]; }
+function zonaSel() { var v = $("z").value; return v === "otro" ? { n: OTRO, c: -1 } : D.zonas[Number(v)]; }
+
+function lines() {
+  var L = [];
+  D.prods.forEach(function (x, i) { if (Q[i] > 0) L.push({ n: x.n, p: Number(x.p), q: Q[i], col: x.col || "", st: Number(x.st) || 0 }); });
+  return L;
+}
+function calc() {
+  var L = lines(), sub = 0, pz = 0;
+  L.forEach(function (l) { sub += l.p * l.q; pz += l.q; });
+  var cb = combo(L), imp = sub - cb.disc, z = zonaSel() || { n: "", c: 0 };
+  var gratis = D.gratis > 0 && imp >= D.gratis;
+  var env = z.c > 0 && !gratis ? z.c : 0;
+  var stock = pz > 0 && L.every(function (l) { return l.q <= l.st; });
+  return { L: L, sub: sub, pz: pz, cb: cb, imp: imp, z: z, env: env, gratis: gratis, tot: imp + env, stock: stock, fecha: domingo(stock ? 0 : 1) };
+}
 
 function render() {
-  var g = $("g"), p = $("p"), z = $("z");
-  g.innerHTML = ""; p.innerHTML = ""; z.innerHTML = "";
+  var g = $("g"); g.innerHTML = "";
   $("zona").textContent = "Entregas en " + D.zona;
+  $("lote").textContent = D.minLote;
+  var r = $("reglas"); r.innerHTML = "";
+  [[mx(D.minPed), "pedido mínimo; puedes combinar piezas"], ["Gratis", "la entrega desde " + mx(D.gratis) + " en nuestros puntos"], ["Domingo", "entregamos; lo que hay en existencia, este domingo"]]
+    .forEach(function (a) { var d = el("div"); d.appendChild(el("b", "", a[0])); d.appendChild(el("span", "", a[1])); r.appendChild(d); });
+  var cbx = $("combos"); cbx.innerHTML = "";
+  (D.cols || []).forEach(function (c) {
+    if (!c.p || !c.p.length) return;
+    var d = el("div", "combo"); d.appendChild(el("b", "", "Arma tu combo: " + c.n));
+    d.appendChild(el("p", "", "Mezcla las figuras que quieras: " + c.p.map(function (t) { return t.q + " por " + mx(t.p); }).join(", ") + ". El descuento se aplica solo en tu pedido."));
+    cbx.appendChild(d);
+  });
   $("vacio").hidden = D.prods.length > 0;
   D.prods.forEach(function (x, i) {
-    var c = document.createElement("div"); c.className = "c";
-    if (x.f) { var im = document.createElement("img"); im.src = x.f; im.alt = x.n; im.loading = "lazy"; c.appendChild(im); }
-    else { var ph = document.createElement("span"); ph.className = "ph"; c.appendChild(ph); }
-    var b = document.createElement("div"); b.className = "b";
-    var t = document.createElement("b"); t.textContent = x.n; b.appendChild(t);
-    var pr = document.createElement("span"); pr.className = "pr"; pr.textContent = mx(x.p) + (x.min > 1 ? " c/u" : ""); b.appendChild(pr);
-    var d = document.createElement("p"); d.className = "mu"; d.textContent = (x.min > 1 ? "Desde " + x.min + " piezas. " : "") + (x.d || ""); b.appendChild(d);
-    if (x.st > 0) { var tg = document.createElement("span"); tg.className = "tag"; tg.textContent = "Disponible ya"; b.appendChild(tg); }
-    var btn = document.createElement("button"); btn.type = "button"; btn.textContent = "Pedir";
-    btn.onclick = function () { p.value = String(i); sync(); $("f").scrollIntoView({ behavior: "smooth" }); $("n").focus({ preventScroll: true }); };
-    b.appendChild(btn); c.appendChild(b); g.appendChild(c);
-    var o = document.createElement("option"); o.value = String(i); o.textContent = x.n + " (" + mx(x.p) + ")"; p.appendChild(o);
+    var c = el("div", "c"); c.id = "c" + i;
+    if (x.f) { var im = el("img"); im.src = x.f; im.alt = x.n; im.loading = "lazy"; c.appendChild(im); }
+    else c.appendChild(el("span", "ph"));
+    var b = el("div", "b");
+    b.appendChild(el("span", "nm", x.n));
+    b.appendChild(el("span", "pr", mx(x.p) + (x.min > 1 ? " c/u" : "")));
+    var d = (x.min > 1 ? "Desde " + x.min + " piezas. " : "") + (x.d || "");
+    if (d) b.appendChild(el("p", "mu", d));
+    b.appendChild(el("span", x.st > 0 ? "tag ya" : "tag ped", x.st > 0 ? "Hay " + x.st + " listas" : "Sobre pedido"));
+    var s = el("div", "step");
+    var m = el("button", "", "−"); m.type = "button"; m.setAttribute("aria-label", "Quitar un " + x.n);
+    var o = el("output", "", "0"); o.id = "o" + i; o.setAttribute("aria-live", "polite");
+    var p = el("button", "", "+"); p.type = "button"; p.setAttribute("aria-label", "Agregar un " + x.n);
+    m.onclick = function () { var mn = Math.max(1, x.min || 1); Q[i] = (Q[i] || 0) <= mn ? 0 : Q[i] - 1; upd(); };
+    p.onclick = function () { var mn = Math.max(1, x.min || 1); Q[i] = (Q[i] || 0) ? Q[i] + 1 : mn; upd(); };
+    s.appendChild(m); s.appendChild(o); s.appendChild(p); b.appendChild(s);
+    c.appendChild(b); g.appendChild(c);
   });
-  [["per", "Personalizado (nombre, logo, color)"], ["esp", "Pieza especial a tu medida"]].forEach(function (a) {
-    var o = document.createElement("option"); o.value = a[0]; o.textContent = a[1]; p.appendChild(o);
+  var z = $("z"), prev = z.value; z.innerHTML = "";
+  D.zonas.forEach(function (q, i) {
+    var op = el("option", "", q.n + (q.c > 0 ? " (" + mx(q.c) + ")" : " (gratis)"));
+    op.value = String(i); z.appendChild(op);
   });
-  D.zonas.forEach(function (n) { var o = document.createElement("option"); o.textContent = n; z.appendChild(o); });
-  sync();
+  var ot = el("option", "", OTRO); ot.value = "otro"; z.appendChild(ot);
+  if (prev && z.querySelector('option[value="' + prev + '"]')) z.value = prev;
+  upd();
 }
-function prod() { return D.prods[Number($("p").value)] && /^\d+$/.test($("p").value) ? D.prods[Number($("p").value)] : null; }
-function sync() {
-  var x = prod(), q = $("q"), a = $("al");
-  $("dw").hidden = !!x;
-  if (x) { q.min = x.min; if (+q.value < x.min) q.value = x.min; a.textContent = x.min > 1 ? "Este producto se vende desde " + x.min + " piezas." : ""; }
-  else { q.min = 1; a.textContent = $("p").value === "per" ? "Las piezas personalizadas económicas se hacen en lotes desde " + D.minLote + " piezas." : "Escribe medidas aproximadas y manda una foto en WhatsApp."; }
+
+function upd() {
+  var v = calc();
+  D.prods.forEach(function (x, i) { var o = $("o" + i); if (o) { o.textContent = Q[i] || 0; $("c" + i).classList.toggle("on", Q[i] > 0); } });
+  var box = $("lineas"); box.innerHTML = "";
+  if (!v.pz) box.appendChild(el("p", "mu", "Elige tus piezas con los botones + del catálogo."));
+  function row(a, b, cls) { var d = el("div", "lin" + (cls ? " " + cls : "")); d.appendChild(el("span", "", a)); var s = el("span", cls === "ok" ? "ok" : "", b); d.appendChild(s); box.appendChild(d); }
+  v.L.forEach(function (l) { row(l.q + " × " + l.n, mx(l.p * l.q)); });
+  v.cb.det.forEach(function (d) { var r = el("div", "lin"); r.appendChild(el("span", "", "Descuento combo " + d.n)); r.appendChild(el("span", "ok", "−" + mx(d.d))); box.appendChild(r); });
+  if (v.pz) {
+    row("Entrega", v.z.c < 0 ? "Por acordar" : v.env ? mx(v.env) : "Gratis");
+    row("Total", mx(v.tot), "t");
+  }
+  /* Mensajes en positivo: qué le falta para el mínimo o para la entrega gratis */
+  var meta = $("meta"), bar = $("bar"), al = $("al"), fe = $("fecha");
+  var falMin = Math.max(0, D.minPed - v.imp);
+  if (!v.pz) { meta.textContent = "Pedido mínimo " + mx(D.minPed) + ". Entrega gratis desde " + mx(D.gratis) + "."; bar.style.width = "0%"; }
+  else if (falMin > 0) { meta.textContent = "Agrega " + mx(falMin) + " más para completar tu pedido mínimo de " + mx(D.minPed) + "."; bar.style.width = Math.min(100, v.imp / D.gratis * 100) + "%"; }
+  else if (v.z.c > 0 && !v.gratis) { meta.textContent = "Te faltan " + mx(D.gratis - v.imp) + " para que la entrega en este punto sea gratis."; bar.style.width = Math.min(100, v.imp / D.gratis * 100) + "%"; }
+  else if (v.gratis) { meta.textContent = "Tu entrega es gratis en cualquiera de nuestros puntos."; bar.style.width = "100%"; }
+  else { meta.textContent = v.z.c < 0 ? "Te confirmamos por WhatsApp si llegamos a ese lugar y su costo." : "Este punto está en nuestra ruta: la entrega es gratis."; bar.style.width = "100%"; }
+  fe.hidden = !v.pz;
+  if (v.pz) {
+    fe.innerHTML = "";
+    fe.appendChild(el("b", "", "Entrega: " + fDom(v.fecha)));
+    fe.appendChild(document.createTextNode(v.stock ? ". Tenemos tus piezas listas." : ". Algunas piezas se imprimen para ti; con tu anticipo apartamos la fecha."));
+  }
+  $("send").disabled = !v.pz || falMin > 0;
+  al.textContent = "";
+  var ct = $("cart"); ct.hidden = !v.pz;
+  if (v.pz) { $("cartTxt").innerHTML = ""; $("cartTxt").appendChild(el("b", "", mx(v.tot))); $("cartTxt").appendChild(document.createTextNode("  " + v.pz + (v.pz === 1 ? " pieza" : " piezas"))); }
 }
-$("p").onchange = sync;
+
+$("z").onchange = upd;
+$("cartGo").onclick = function () { $("f").scrollIntoView({ behavior: "smooth" }); };
 $("f").onsubmit = function (e) {
   e.preventDefault();
-  var x = prod(), q = Math.max(1, Math.round(+$("q").value || 1)), med = $("m").value.trim();
-  if (x && q < x.min) { $("al").textContent = "El mínimo para este producto es " + x.min + " piezas."; return; }
-  if (!x && $("p").value === "esp" && !med) { $("al").textContent = "Escribe las medidas aproximadas para poder cotizar."; $("m").focus(); return; }
-  var t = "Hola VANT, quiero hacer un pedido desde el catálogo:" +
-    "\nNombre: " + $("n").value.trim() +
-    "\nProducto: " + (x ? x.n + " (" + mx(x.p) + " c/u)" : ($("p").value === "esp" ? "Pieza especial" : "Personalizado") + ($("d").value.trim() ? ": " + $("d").value.trim() : "")) +
-    "\nPiezas: " + q +
-    (med ? "\nDetalles: " + med : "") +
-    "\nEntrega: " + $("z").value;
+  var v = calc(), n = $("n").value.trim();
+  if (!v.pz || v.imp < D.minPed) { upd(); return; }
+  if (!n) { $("al").textContent = "Escribe tu nombre para saber a quién entregar."; $("n").focus(); return; }
+  var t = "Hola VANT, quiero hacer este pedido:\nNombre: " + n;
+  v.L.forEach(function (l) { t += "\n• " + l.q + " × " + l.n + " (" + mx(l.p) + " c/u)"; });
+  v.cb.det.forEach(function (d) { t += "\nCombo " + d.n + ": −" + mx(d.d); });
+  t += "\nEntrega: " + v.z.n + (v.z.c < 0 ? "" : ", " + (v.env ? mx(v.env) : "gratis"));
+  t += "\nTotal: " + mx(v.tot) + (v.z.c < 0 ? " más entrega" : "");
+  t += "\nDía: " + fDom(v.fecha) + (v.stock ? " (en existencia)" : " (sobre pedido)");
   window.open("https://wa.me/" + D.wa + "?text=" + encodeURIComponent(t), "_blank", "noopener");
 };
+$("esp").onclick = function () {
+  var m = $("m").value.trim();
+  if (!m) { $("m").focus(); return; }
+  var t = "Hola VANT, quiero cotizar una pieza a mi medida" + ($("n").value.trim() ? " (soy " + $("n").value.trim() + ")" : "") + ":\n" + m;
+  window.open("https://wa.me/" + D.wa + "?text=" + encodeURIComponent(t), "_blank", "noopener");
+};
+
 render();
 fetch("productos.json?v=" + Date.now(), { cache: "no-store" })
   .then(function (r) { if (!r.ok) throw 0; return r.json(); })
-  .then(function (j) { if (j && Array.isArray(j.prods)) { D = Object.assign(D, j); render(); } })
-  .catch(function () { /* sin archivo de productos: se queda el formulario */ });
+  .then(function (j) {
+    if (!j || !Array.isArray(j.prods)) return;
+    if (Array.isArray(j.zonas)) j.zonas = j.zonas.map(function (z) { return typeof z === "string" ? { n: z, c: 0 } : { n: z.n, c: Number(z.c) || 0 }; }).filter(function (z) { return z.n; });
+    if (j.zonas && !j.zonas.length) delete j.zonas;
+    ["minPed", "gratis", "minLote"].forEach(function (k) { if (j[k] == null || isNaN(Number(j[k]))) delete j[k]; else j[k] = Number(j[k]); });
+    D = Object.assign(D, j); Q = {}; render();
+  })
+  .catch(function () { /* sin productos.json: queda el formulario de pieza a tu medida */ });
 </script>
 </body>
 </html>
