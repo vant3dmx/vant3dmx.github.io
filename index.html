@@ -41,7 +41,7 @@ section{padding:46px 0 0}
 .hero figure{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--ln);background:#000}
 .hero figure img{width:100%;aspect-ratio:1400/1023;object-fit:cover}
 .hero h1{font-size:clamp(32px,6.4vw,54px);line-height:1.02;margin:0 0 14px}
-.hero h1 span{color:var(--ac2)}
+.hero h1 #h-tit{color:var(--tx)}
 .hero p.lead{margin:0 0 18px;color:#C9D2DD;font-size:17px;max-width:42ch}
 .precios{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:0;list-style:none}
 .precios li{border:1px solid var(--ln);background:var(--sf);border-radius:10px;padding:7px 12px;font-size:14.5px}
@@ -54,6 +54,9 @@ section{padding:46px 0 0}
 .b svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .aviso{margin:18px 0 0;font-size:14.5px;color:#F2C46D;display:flex;gap:8px;align-items:flex-start}
 .aviso svg{flex:none;width:18px;height:18px;margin-top:2px;fill:none;stroke:currentColor;stroke-width:2}
+.hero .wrap{transition:opacity .25s}
+.hero.cargando .wrap{opacity:0}
+@media (prefers-reduced-motion:reduce){.hero .wrap{transition:none}}
 @media (min-width:860px){.hero .wrap{grid-template-columns:1fr 1.05fr;gap:40px;padding-top:44px;padding-bottom:48px}.hero figure{order:2}}
 
 /* Tres caminos */
@@ -123,22 +126,22 @@ footer nav a:hover{border-color:var(--ac)}
   <a class="mini" data-goatcounter-click="wa-barra" href="https://wa.me/5217732675646?text=Hola%20VANT%2C%20me%20interesa%20informaci%C3%B3n" target="_blank" rel="noopener">WhatsApp</a>
 </div></div>
 
-<header class="hero">
+<header class="hero cargando" id="hero">
   <div class="wrap">
-    <figure><img src="img/hero.jpg" alt="Santa, árbol nevado, oso polar y reno con textura tipo tejido sobre su base, frente al logo de VANT" width="1400" height="1023"></figure>
+    <figure><img id="h-img" src="img/hero.jpg" alt="Santa, árbol nevado, oso polar y reno con textura tipo tejido sobre su base, frente al logo de VANT" width="1400" height="1023"></figure>
     <div>
-      <h1>Figuras navideñas que parecen <span>tejidas a mano</span></h1>
-      <p class="lead">Santa, Árbol, Oso polar y Reno impresos en 3D aquí en Huehuetoca. No se deshilan, no se ensucian y duran años.</p>
-      <ul class="precios">
+      <h1><span id="h-tit">Figuras navideñas que parecen</span> <span id="h-res" style="color:var(--ac2)">tejidas a mano</span></h1>
+      <p class="lead" id="h-txt">Santa, Árbol, Oso polar y Reno impresos en 3D aquí en Huehuetoca. No se deshilan, no se ensucian y duran años.</p>
+      <ul class="precios" id="h-chips">
         <li>Figuras desde <b>$69</b></li>
         <li>3 por <b>$219</b></li>
         <li>Set con base <b>$329</b></li>
       </ul>
       <div class="cta">
         <a class="b p" data-goatcounter-click="ver-catalogo" href="catalogo.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h15l-2 8H8L6 4H3"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="17.5" cy="19.5" r="1.3"/></svg>Ver catálogo y pedir</a>
-        <a class="b w" data-goatcounter-click="wa-inicio" href="https://wa.me/5217732675646?text=Hola%20VANT%2C%20me%20interesan%20las%20figuras%20navide%C3%B1as" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg>Pregunta por WhatsApp</a>
+        <a class="b w" id="h-wa" data-goatcounter-click="wa-inicio" href="https://wa.me/5217732675646?text=Hola%20VANT%2C%20me%20interesan%20las%20figuras%20navide%C3%B1as" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg>Pregunta por WhatsApp</a>
       </div>
-      <p class="aviso"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Para Navidad: lo que está listo se entrega el domingo 20, y la última entrega es el miércoles 23 en la noche.</span></p>
+      <p class="aviso" id="h-aviso"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="h-aviso-t">Para Navidad: lo que está listo se entrega el domingo 20, y la última entrega es el miércoles 23 en la noche.</span></p>
     </div>
   </div>
 </header>
@@ -150,7 +153,7 @@ footer nav a:hover{border-color:var(--ac)}
     <div class="caminos">
       <a class="camino" data-goatcounter-click="camino-regalos" href="catalogo.html">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1.5S10 8 12 8zm0 0c2-4 6-4 6-1.5S14 8 12 8z"/></svg>
-        <b>Regalos y temporada</b><span>Figuras navideñas, recuerdos para posadas y detalles para el intercambio.</span><em>Ver catálogo</em></a>
+        <b>Regalos y temporada</b><span>Figuras y detalles listos para regalar, con entrega local los domingos.</span><em>Ver catálogo</em></a>
       <a class="camino" data-goatcounter-click="camino-negocio" href="#negocios">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M10 20v-5h4v5"/></svg>
         <b>Para tu negocio</b><span>Llaveros con tu logo, letreros con QR, exhibidores y regalos con tu marca.</span><em>Ver ideas</em></a>
@@ -162,14 +165,14 @@ footer nav a:hover{border-color:var(--ac)}
 
   <section aria-labelledby="t-col">
     <h2 id="t-col">Colección navideña</h2>
-    <p class="sub">Cada figura mide unos 7.5 cm y se ve como si fuera de estambre.</p>
-    <div class="figs">
+    <p class="sub" id="d-sub">Cada figura mide unos 7.5 cm y se ve como si fuera de estambre.</p>
+    <div class="figs" id="figs">
       <a class="fig" href="catalogo.html"><img src="img/santa.jpg" alt="Santa con textura tipo tejido" loading="lazy" width="640" height="640"><div><b>Santa</b><span>$89</span></div></a>
       <a class="fig" href="catalogo.html"><img src="img/oso.jpg" alt="Oso polar con gorrito de Santa" loading="lazy" width="640" height="640"><div><b>Oso polar</b><span>$79</span></div></a>
       <a class="fig" href="catalogo.html"><img src="img/reno.jpg" alt="Reno de nariz roja" loading="lazy" width="640" height="640"><div><b>Reno</b><span>$69</span></div></a>
       <a class="fig" href="catalogo.html"><img src="img/arbol.jpg" alt="Árbol navideño verde con estrella" loading="lazy" width="640" height="640"><div><b>Árbol</b><span>desde $79</span></div></a>
     </div>
-    <p class="combos">Combínalas como quieras: <b>2 por $149</b>, <b>3 por $219</b>, <b>las 4 por $279</b>, o el <b>set con base nevada por $329</b>.</p>
+    <p class="combos" id="combos">Combínalas como quieras: <b>2 por $149</b>, <b>3 por $219</b>, <b>las 4 por $279</b>, o el <b>set con base nevada por $329</b>.</p>
   </section>
 
   <section id="negocios" aria-labelledby="t-neg">
@@ -238,8 +241,47 @@ footer nav a:hover{border-color:var(--ac)}
   </footer>
 </main>
 <script>
+/* Portada y destacados: salen de «Página web» y «Catálogo» del ERP (productos.json) */
+var $ = function (i) { return document.getElementById(i); };
+var hero = $("hero"), listo = setTimeout(function () { hero.classList.remove("cargando"); }, 1500);
+function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+function slug(t) { return String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
+function conPrecios(li, t) { String(t).split(/(\$[\d,.]+)/).forEach(function (p, i) { li.appendChild(i % 2 ? el("b", "", p) : document.createTextNode(p)); }); }
+function portada(j) {
+  var w = j.web;
+  if (w) {
+    if (w.tit) $("h-tit").textContent = w.tit;
+    $("h-res").textContent = w.res || "";
+    if (w.txt) $("h-txt").textContent = w.txt;
+    var ch = (w.chips || []).filter(function (c) { return String(c).trim(); });
+    var ul = $("h-chips"); ul.innerHTML = ""; ul.hidden = !ch.length;
+    ch.forEach(function (c) { var li = el("li"); conPrecios(li, c); ul.appendChild(li); });
+    $("h-aviso").hidden = !w.aviso; $("h-aviso-t").textContent = w.aviso || "";
+    if (w.img) $("h-img").src = w.img;
+    if (w.wa) $("h-wa").href = "https://wa.me/" + (j.wa || "5217732675646") + "?text=" + encodeURIComponent(w.wa);
+    if (w.dTit) $("t-col").textContent = w.dTit;
+    $("d-sub").textContent = w.dSub || "";
+  }
+  var P = (j.prods || []).filter(function (p) { return p.dest; });
+  var col0 = (j.cols || [])[0];
+  if (!P.length && col0) P = (j.prods || []).filter(function (p) { return p.col === col0.id; });
+  if (!P.length) P = (j.prods || []).slice(0, 4);
+  if (P.length) {
+    var g = $("figs"); g.innerHTML = "";
+    P.slice(0, 8).forEach(function (p) {
+      var a = el("a", "fig"); a.href = "catalogo.html#p-" + slug(p.n);
+      var im = el("img"); im.src = p.f || "logo.png"; im.alt = p.n; im.loading = "lazy"; im.width = 640; im.height = 640; a.appendChild(im);
+      var d = el("div"); d.appendChild(el("b", "", p.n)); d.appendChild(el("span", "", "$" + Math.round(p.p))); a.appendChild(d); g.appendChild(a);
+    });
+  }
+  var c = col0 && (col0.p || []).length ? col0 : null, cb = $("combos");
+  if (c) { cb.innerHTML = ""; cb.appendChild(document.createTextNode("Combínalas como quieras: ")); cb.appendChild(el("b", "", c.p.map(function (t) { return t.q + " por $" + t.p; }).join(", "))); cb.appendChild(document.createTextNode(".")); }
+  else if (j.prods && j.prods.length) cb.hidden = true;
+  clearTimeout(listo); hero.classList.remove("cargando");
+}
 /* Los puntos y montos salen del mismo productos.json que el catálogo (lo publica el ERP) */
 fetch("productos.json?v=" + Date.now(), { cache: "no-store" }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
+  try { portada(j); } catch (e) { hero.classList.remove("cargando"); }
   var mx = function (v) { return "$" + Math.round(Number(v)).toLocaleString("es-MX"); };
   if (j.gc && /^[a-z0-9-]+$/.test(j.gc)) { var sc = document.createElement("script"); sc.async = true; sc.src = "https://gc.zgo.at/count.js"; sc.setAttribute("data-goatcounter", "https://" + j.gc + ".goatcounter.com/count"); document.head.appendChild(sc); }
   var min = Number(j.minPed) || 100, gr = Number(j.gratis) || 200;
@@ -254,7 +296,7 @@ fetch("productos.json?v=" + Date.now(), { cache: "no-store" }).then(function (r)
     li.textContent = z.n; sm.textContent = c > 0 ? "Gratis desde " + mx(gr) + ", si no " + mx(c) : "Siempre gratis";
     if (!c) sm.className = "g"; li.appendChild(sm); ul.appendChild(li);
   });
-}).catch(function () {});
+}).catch(function () { hero.classList.remove("cargando"); });
 </script>
 </body>
 </html>
