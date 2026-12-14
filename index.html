@@ -4,168 +4,243 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vant Impresión 3D · Huehuetoca y Atotonilco</title>
-<meta name="description" content="Piezas impresas en 3D: soportes para herramientas, accesorios para mascotas, regalos y piezas a tu medida. Entrega en Huehuetoca, Atotonilco y alrededores.">
+<meta name="description" content="Figuras navideñas con textura tipo tejido, piezas con el logo de tu negocio y refacciones a tu medida, impresas en 3D en Huehuetoca. Entregas los domingos.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Vant Impresión 3D">
-<meta property="og:description" content="Piezas impresas en 3D con entrega local en Huehuetoca, Atotonilco y alrededores. Cotiza por WhatsApp.">
-<meta property="og:image" content="https://vant3dmx.github.io/logo.png">
+<meta property="og:title" content="Vant Impresión 3D: figuras navideñas desde $69">
+<meta property="og:description" content="Santa, Oso, Reno y Árbol con textura tipo tejido. Set con base $329. Entrega en Huehuetoca, Atotonilco y alrededores.">
+<meta property="og:image" content="https://vant3dmx.github.io/img/hero.jpg">
 <meta property="og:url" content="https://vant3dmx.github.io/">
 <meta name="theme-color" content="#05070b">
 <link rel="icon" href="logo.png">
 <style>
-:root{--ac:#1FA6E6;--bg:#0B0E13;--sf:#141A22;--sf2:#1B232E;--ln:#253041;--tx:#EEF2F6;--mu:#8D9AAB;--st:#6A7B8C;--wa:#1d8f4e;
+:root{--ac:#1FA6E6;--ac2:#7CCBF2;--bg:#0B0E13;--sf:#141A22;--sf2:#1B232E;--ln:#253041;--tx:#EEF2F6;--mu:#8D9AAB;--wa:#1d8f4e;--ok:#3DBE7A;--rojo:#D8402F;
   --fd:"Bahnschrift","DIN Alternate","Barlow Semi Condensed","Arial Narrow",sans-serif}
 *{box-sizing:border-box}
 html,body{margin:0}
+html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 a{color:inherit}
+img{max-width:100%;height:auto;display:block}
 :focus-visible{outline:2px solid var(--ac);outline-offset:3px}
-.wrap{max-width:460px;margin:0 auto;padding:0 20px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--fd);font-weight:600;letter-spacing:.2px}
+h2{font-size:clamp(24px,4.2vw,32px);line-height:1.1;margin:0 0 8px}
+.sub{color:var(--mu);margin:0 0 20px;max-width:56ch}
+section{padding:46px 0 0}
 
-/* Portada: líneas de capa como en una pieza impresa */
-.hero{background:#05070b;border-bottom:4px solid var(--ac);
-  background-image:repeating-linear-gradient(0deg,rgba(31,166,230,.07) 0 1px,transparent 1px 7px)}
-.hero .wrap{padding-top:42px;padding-bottom:30px;text-align:center}
-.logo{width:136px;height:136px;border-radius:50%;display:block;margin:0 auto;box-shadow:0 0 0 5px #05070b,0 0 0 7px var(--ac)}
-h1{font:600 31px/1.1 var(--fd);letter-spacing:.5px;margin:22px 0 8px}
-.lead{margin:0 auto;color:#C9D2DD;max-width:34ch}
-.zona{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-size:14px;border:1px solid var(--ln);border-radius:20px;padding:5px 13px;background:rgba(20,26,34,.8)}
-.zona svg{width:15px;height:15px;fill:var(--ac)}
+/* Barra superior */
+.top{position:sticky;top:0;z-index:5;background:rgba(5,7,11,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--ln)}
+.top .wrap{display:flex;align-items:center;gap:12px;height:60px}
+.top img{width:38px;height:38px;border-radius:50%}
+.top b{font:600 18px var(--fd);flex:1}
+.top a.mini{background:var(--wa);color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:8px 13px;border-radius:9px}
 
-/* Botones principales */
-nav{display:flex;flex-direction:column;gap:12px;margin:26px 0 8px}
-.btn{display:flex;align-items:center;gap:14px;padding:15px 18px;border-radius:12px;border:1px solid var(--ln);background:var(--sf);text-decoration:none;font-weight:600;transition:border-color .15s,transform .15s}
-.btn:hover{border-color:var(--st);transform:translateY(-1px)}
-.btn svg{flex:none;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.btn span{flex:1}
-.btn small{display:block;font-weight:400;color:var(--mu);font-size:13px}
-.btn.wa{background:var(--wa);border-color:var(--wa);color:#fff}
-.btn.wa small{color:rgba(255,255,255,.86)}
-.btn.cat{box-shadow:inset 4px 0 0 var(--ac)}
-.btn .go{width:18px;height:18px;color:var(--mu)}
-.btn.wa .go{color:#fff}
+/* Portada */
+.hero{background:#05070b;border-bottom:4px solid var(--ac)}
+.hero .wrap{display:grid;gap:26px;padding-top:26px;padding-bottom:34px;align-items:center}
+.hero figure{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--ln);background:#000}
+.hero figure img{width:100%;aspect-ratio:1400/1023;object-fit:cover}
+.hero h1{font-size:clamp(32px,6.4vw,54px);line-height:1.02;margin:0 0 14px}
+.hero h1 span{color:var(--ac2)}
+.hero p.lead{margin:0 0 18px;color:#C9D2DD;font-size:17px;max-width:42ch}
+.precios{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:0;list-style:none}
+.precios li{border:1px solid var(--ln);background:var(--sf);border-radius:10px;padding:7px 12px;font-size:14.5px}
+.precios b{font-family:var(--fd);font-size:18px;color:var(--tx)}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;font-weight:700;border-radius:11px;padding:14px 20px;font-size:16px;border:1.5px solid transparent;transition:transform .15s,background-color .15s}
+.b:hover{transform:translateY(-1px)}
+.b.p{background:var(--ac);color:#04121b}
+.b.w{border-color:var(--wa);color:#fff;background:rgba(29,143,78,.18)}
+.b svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.aviso{margin:18px 0 0;font-size:14.5px;color:#F2C46D;display:flex;gap:8px;align-items:flex-start}
+.aviso svg{flex:none;width:18px;height:18px;margin-top:2px;fill:none;stroke:currentColor;stroke-width:2}
+@media (min-width:860px){.hero .wrap{grid-template-columns:1fr 1.05fr;gap:40px;padding-top:44px;padding-bottom:48px}.hero figure{order:2}}
 
-section{margin-top:34px}
-h2{font:600 21px/1.2 var(--fd);letter-spacing:.3px;margin:0 0 12px}
-.lineas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.lineas div{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:14px}
-.lineas svg{width:26px;height:26px;fill:none;stroke:var(--ac);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.lineas b{display:block;font:600 15.5px/1.25 var(--fd);margin:8px 0 3px}
-.lineas p{margin:0;color:var(--mu);font-size:13px;line-height:1.4}
+/* Tres caminos */
+.caminos{display:grid;gap:12px}
+@media (min-width:760px){.caminos{grid-template-columns:repeat(3,1fr)}}
+.camino{display:flex;flex-direction:column;gap:6px;text-decoration:none;background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:18px;transition:border-color .15s,transform .15s}
+.camino:hover{border-color:var(--ac);transform:translateY(-2px)}
+.camino svg{width:30px;height:30px;fill:none;stroke:var(--ac);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.camino b{font:600 19px/1.2 var(--fd);margin-top:6px}
+.camino span{color:var(--mu);font-size:14.5px}
+.camino em{font-style:normal;color:var(--ac2);font-weight:600;font-size:14.5px;margin-top:auto;padding-top:8px}
 
+/* Colección */
+.figs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,1fr);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.fig{scroll-snap-align:start;text-decoration:none;background:var(--sf);border:1px solid var(--ln);border-radius:14px;overflow:hidden}
+.fig img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.fig div{padding:11px 13px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.fig b{font:600 16.5px var(--fd)}
+.fig span{color:var(--ac2);font-weight:700}
+.combos{margin:14px 0 0;color:#C9D2DD;font-size:15px}
+.combos b{color:var(--tx)}
+
+/* Negocios */
+.neg{background:var(--sf);border:1px solid var(--ln);border-radius:18px;padding:24px;display:grid;gap:22px}
+@media (min-width:860px){.neg{grid-template-columns:1fr 1.2fr;padding:32px}}
+.neg h2 span{color:var(--ac2)}
+.usos{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+@media (min-width:560px){.usos{grid-template-columns:1fr 1fr}}
+.usos li{display:flex;gap:12px;background:var(--bg);border:1px solid var(--ln);border-radius:12px;padding:13px}
+.usos svg{flex:none;width:26px;height:26px;fill:none;stroke:var(--ac);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.usos b{display:block;font:600 15.5px/1.25 var(--fd)}
+.usos span{color:var(--mu);font-size:13.5px;line-height:1.4}
+.neg .nota{color:var(--mu);font-size:14px;margin:12px 0 18px}
+
+/* Pasos, entregas y confianza */
 .pasos{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.pasos li{display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:start;background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:12px 14px}
-.pasos i{font:600 20px/36px var(--fd);font-style:normal;text-align:center;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--ac);color:var(--ac)}
+@media (min-width:760px){.pasos{grid-template-columns:repeat(3,1fr)}}
+.pasos li{display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:start;background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:14px}
+.pasos i{font:600 20px/38px var(--fd);font-style:normal;text-align:center;width:38px;height:38px;border-radius:50%;border:1.5px solid var(--ac);color:var(--ac)}
 .pasos b{display:block;font-weight:600}
 .pasos span{color:var(--mu);font-size:14px}
-
-.confianza{display:grid;gap:8px}
-.confianza div{display:flex;gap:10px;align-items:flex-start;font-size:14.5px}
-.confianza svg{flex:none;width:20px;height:20px;margin-top:1px;fill:none;stroke:#3DBE7A;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-
-.nota{margin:0 0 12px;font-size:15px}
-.nota b{color:var(--ac)}
+.dos{display:grid;gap:28px}
+@media (min-width:860px){.dos{grid-template-columns:1.2fr 1fr;gap:40px}}
+.nota-ent{margin:0 0 12px;font-size:15px}
+.nota-ent b{color:var(--ac2)}
 .puntos{list-style:none;margin:0 0 12px;padding:0;border:1px solid var(--ln);border-radius:12px;background:var(--sf)}
 .puntos li{display:flex;justify-content:space-between;gap:12px;padding:11px 14px;border-top:1px solid var(--ln);font-size:14.5px}
 .puntos li:first-child{border-top:0}
 .puntos small{flex:none;color:var(--mu);font-size:13px;text-align:right}
-.puntos small.g{color:#3DBE7A}
+.puntos small.g{color:var(--ok)}
 @media (max-width:520px){.puntos li{display:block}.puntos small{display:block;text-align:left;margin-top:2px}}
 .dias{color:var(--mu);font-size:14px;margin:0}
-footer{margin-top:38px;padding:24px 0 34px;border-top:1px solid var(--ln);text-align:center;color:var(--mu);font-size:13px}
-footer nav{flex-direction:row;justify-content:center;gap:18px;margin:0 0 10px}
-footer nav a{color:var(--tx);text-decoration:none;font-weight:500}
-footer nav a:hover{color:var(--ac)}
-@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+.confianza{display:grid;gap:10px}
+.confianza div{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.confianza svg{flex:none;width:20px;height:20px;margin-top:2px;fill:none;stroke:var(--ok);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+footer{margin-top:54px;padding:28px 0 40px;border-top:1px solid var(--ln);text-align:center;color:var(--mu);font-size:13.5px}
+footer nav{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+footer nav a{text-decoration:none;color:var(--tx);font-weight:600;border:1px solid var(--ln);border-radius:10px;padding:9px 14px}
+footer nav a:hover{border-color:var(--ac)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.b,.camino{transition:none}}
 </style>
 </head>
 <body>
+<div class="top"><div class="wrap">
+  <img src="logo.png" alt="" width="38" height="38"><b>Vant Impresión 3D</b>
+  <a class="mini" data-goatcounter-click="wa-barra" href="https://wa.me/5217732675646?text=Hola%20VANT%2C%20me%20interesa%20informaci%C3%B3n" target="_blank" rel="noopener">WhatsApp</a>
+</div></div>
+
 <header class="hero">
   <div class="wrap">
-    <img class="logo" src="logo.png" alt="Logotipo de Vant Impresión 3D" width="136" height="136">
-    <h1>Vant Impresión 3D</h1>
-    <p class="lead">Fabricamos piezas impresas en 3D para tu casa, tu taller y tus eventos, hechas aquí mismo en la zona.</p>
-    <span class="zona"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Huehuetoca, Atotonilco y alrededores</span>
+    <figure><img src="img/hero.jpg" alt="Santa, árbol nevado, oso polar y reno con textura tipo tejido sobre su base, frente al logo de VANT" width="1400" height="1023"></figure>
+    <div>
+      <h1>Figuras navideñas que parecen <span>tejidas a mano</span></h1>
+      <p class="lead">Santa, Árbol, Oso polar y Reno impresos en 3D aquí en Huehuetoca. No se deshilan, no se ensucian y duran años.</p>
+      <ul class="precios">
+        <li>Figuras desde <b>$69</b></li>
+        <li>3 por <b>$219</b></li>
+        <li>Set con base <b>$329</b></li>
+      </ul>
+      <div class="cta">
+        <a class="b p" data-goatcounter-click="ver-catalogo" href="catalogo.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h15l-2 8H8L6 4H3"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="17.5" cy="19.5" r="1.3"/></svg>Ver catálogo y pedir</a>
+        <a class="b w" data-goatcounter-click="wa-inicio" href="https://wa.me/5217732675646?text=Hola%20VANT%2C%20me%20interesan%20las%20figuras%20navide%C3%B1as" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg>Pregunta por WhatsApp</a>
+      </div>
+      <p class="aviso"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Para Navidad: lo que está listo se entrega el domingo 20, y la última entrega es el miércoles 23 en la noche.</span></p>
+    </div>
   </div>
 </header>
 
 <main class="wrap">
-  <nav aria-label="Contacto">
-    <a class="btn wa" data-goatcounter-click="wa-inicio" href="https://wa.me/5217732675646?text=Hola%20VANT%2C%20me%20interesa%20informaci%C3%B3n%20de%20sus%20piezas" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg>
-      <span>Cotiza por WhatsApp<small>773 267 5646 · respuesta el mismo día</small></span>
-      <svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
-    <a class="btn cat" data-goatcounter-click="ver-catalogo" href="catalogo.html">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-      <span>Catálogo y pedidos<small>Precios, piezas disponibles y formulario</small></span>
-      <svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
-    <a class="btn" data-goatcounter-click="fb-inicio" href="https://www.facebook.com/profile.php?id=61585858727985" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l6 4V6L7 10H4z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg>
-      <span>Facebook<small>Novedades, ofertas y trabajos terminados</small></span>
-      <svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
-    <a class="btn" data-goatcounter-click="ig-inicio" href="https://www.instagram.com/vant.3d/" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="9.5" r="1.6"/><path d="M21 16l-5.5-5.5L6 20"/></svg>
-      <span>Instagram<small>@vant.3d · fotos de cada pieza</small></span>
-      <svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
-  </nav>
+  <section aria-labelledby="t-que">
+    <h2 id="t-que">¿Qué necesitas?</h2>
+    <p class="sub">Elige lo que buscas y te llevamos directo.</p>
+    <div class="caminos">
+      <a class="camino" data-goatcounter-click="camino-regalos" href="catalogo.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1.5S10 8 12 8zm0 0c2-4 6-4 6-1.5S14 8 12 8z"/></svg>
+        <b>Regalos y temporada</b><span>Figuras navideñas, recuerdos para posadas y detalles para el intercambio.</span><em>Ver catálogo</em></a>
+      <a class="camino" data-goatcounter-click="camino-negocio" href="#negocios">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M10 20v-5h4v5"/></svg>
+        <b>Para tu negocio</b><span>Llaveros con tu logo, letreros con QR, exhibidores y regalos con tu marca.</span><em>Ver ideas</em></a>
+      <a class="camino" data-goatcounter-click="camino-medida" href="https://wa.me/5217732675646?text=Hola%20VANT%2C%20necesito%20una%20pieza%20a%20mi%20medida.%20Les%20mando%20foto%20y%20medidas." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>
+        <b>Una pieza a tu medida</b><span>Refacciones que ya no venden, soportes y organizadores. Mándanos foto y medidas.</span><em>Cotizar por WhatsApp</em></a>
+    </div>
+  </section>
 
-  <section aria-labelledby="t-hacemos">
-    <h2 id="t-hacemos">Lo que hacemos</h2>
-    <div class="lineas">
-      <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg><b>Taller y herramientas</b><p>Soportes para baterías, organizadores y ganchos.</p></div>
-      <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8L3 12z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><b>Placas y mascotas</b><p>Placas con nombre y accesorios personalizados.</p></div>
-      <div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1.5S10 8 12 8zm0 0c2-4 6-4 6-1.5S14 8 12 8z"/></svg><b>Regalos y eventos</b><p>Recuerdos para XV años, bodas y temporada.</p></div>
-      <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l3-1 11-11-2-2L4 18l-1 3z"/><path d="M14 6l2-2 4 4-2 2"/><path d="M3 3h6M3 3v6"/></svg><b>Piezas a tu medida</b><p>Refacciones y diseños con tu foto y medidas.</p></div>
+  <section aria-labelledby="t-col">
+    <h2 id="t-col">Colección navideña</h2>
+    <p class="sub">Cada figura mide unos 7.5 cm y se ve como si fuera de estambre.</p>
+    <div class="figs">
+      <a class="fig" href="catalogo.html"><img src="img/santa.jpg" alt="Santa con textura tipo tejido" loading="lazy" width="640" height="640"><div><b>Santa</b><span>$89</span></div></a>
+      <a class="fig" href="catalogo.html"><img src="img/oso.jpg" alt="Oso polar con gorrito de Santa" loading="lazy" width="640" height="640"><div><b>Oso polar</b><span>$79</span></div></a>
+      <a class="fig" href="catalogo.html"><img src="img/reno.jpg" alt="Reno de nariz roja" loading="lazy" width="640" height="640"><div><b>Reno</b><span>$69</span></div></a>
+      <a class="fig" href="catalogo.html"><img src="img/arbol.jpg" alt="Árbol navideño verde con estrella" loading="lazy" width="640" height="640"><div><b>Árbol</b><span>desde $79</span></div></a>
+    </div>
+    <p class="combos">Combínalas como quieras: <b>2 por $149</b>, <b>3 por $219</b>, <b>las 4 por $279</b>, o el <b>set con base nevada por $329</b>.</p>
+  </section>
+
+  <section id="negocios" aria-labelledby="t-neg">
+    <div class="neg">
+      <div>
+        <h2 id="t-neg">Tu marca, <span>impresa en 3D</span></h2>
+        <p class="sub" style="margin-bottom:0">Si tienes un negocio, hacemos piezas con tu logo para tus clientes, tu mostrador o tus eventos. Mándanos tu logo y te enviamos una propuesta con precio.</p>
+        <p class="nota">Los artículos económicos, como los llaveros, se hacen desde 20 piezas.</p>
+        <a class="b w" data-goatcounter-click="wa-negocio" href="https://wa.me/5217732675646?text=Hola%20VANT%2C%20tengo%20un%20negocio%20y%20quiero%20cotizar%20piezas%20con%20mi%20logo" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg>Cotizar para mi negocio</a>
+      </div>
+      <ul class="usos">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="4"/><path d="M11 11l9 9M16 16l2-2M18 18l2-2"/></svg><div><b>Llaveros con tu logo</b><span>Para regalar a tus clientes o en tus eventos.</span></div></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="13" rx="2"/><path d="M8 7h3v3H8zM13 7h3M13 10h3M8 12h8M9 16l-2 5M15 16l2 5"/></svg><div><b>Letrero de mostrador con QR</b><span>Para que te paguen, te escriban por WhatsApp o te sigan.</span></div></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6 20V10h4v10M14 20V6h4v14"/></svg><div><b>Exhibidores y porta tarjetas</b><span>Para presentar tus productos y tu marca.</span></div></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg><div><b>Regalos con tu marca</b><span>Detalles de fin de año para clientes y equipo.</span></div></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><div><b>Refacciones para tu equipo</b><span>Perillas, tapas, clips y soportes que ya no se consiguen.</span></div></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l8-4 8 4-8 4z"/><path d="M4 7v10l8 4 8-4V7M12 11v10"/></svg><div><b>Tu idea</b><span>Si lo puedes dibujar o medir, lo cotizamos.</span></div></li>
+      </ul>
     </div>
   </section>
 
   <section aria-labelledby="t-pedir">
     <h2 id="t-pedir">Cómo pedir</h2>
+    <p class="sub">Tres pasos, todo por WhatsApp.</p>
     <ol class="pasos">
-      <li><i>1</i><div><b>Cuéntanos qué necesitas</b><span>Elige del catálogo o mándanos foto y medidas de tu idea.</span></div></li>
-      <li><i>2</i><div><b>Recibe precio y fecha</b><span>Te mandamos la cotización por WhatsApp, sin compromiso.</span></div></li>
-      <li><i>3</i><div><b>Confirma y recibe el domingo</b><span>Con tu anticipo apartamos tu fecha y te entregamos en uno de nuestros puntos.</span></div></li>
+      <li><i>1</i><div><b>Elige o cuéntanos</b><span>Arma tu pedido en el catálogo, o mándanos foto, medidas o tu logo.</span></div></li>
+      <li><i>2</i><div><b>Recibe precio y fecha</b><span>Te confirmamos el total y el día de entrega, sin compromiso.</span></div></li>
+      <li><i>3</i><div><b>Aparta y recibe</b><span>Con tu anticipo apartamos tu fecha y te entregamos en uno de nuestros puntos.</span></div></li>
     </ol>
   </section>
 
-  <section aria-labelledby="t-ent">
-    <h2 id="t-ent">Entregas en domingo</h2>
-    <p class="nota" id="ent-nota">Pedido mínimo de <b>$100</b>, combinando las piezas que quieras. Desde <b>$200</b> la entrega es gratis en cualquiera de nuestros puntos.</p>
-    <ul class="puntos" id="puntos">
-      <li>Senderos del Pedregal<small class="g">Siempre gratis</small></li>
-      <li>Puente de entrada de El Pedregal<small class="g">Siempre gratis</small></li>
-      <li>Entrada de Real Castilla<small class="g">Siempre gratis</small></li>
-      <li>Huehuetoca Centro (Quiosco Municipal)<small>Gratis desde $200, si no $25</small></li>
-      <li>Plaza Cañada (Santa Teresa)<small>Gratis desde $200, si no $25</small></li>
-      <li>Gasolinera Pemex, carretera Jorobas–Tula<small>Gratis desde $200, si no $40</small></li>
-    </ul>
-    <p class="dias">Lo que tenemos en existencia y pides a más tardar el sábado, te lo entregamos ese domingo. Las piezas sobre pedido o personalizadas, el domingo siguiente a tu anticipo.</p>
-  </section>
-
-  <section aria-labelledby="t-conf">
-    <h2 id="t-conf">Compra con confianza</h2>
-    <div class="confianza">
-      <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Cotización por escrito con folio, precio y fecha de entrega.</span></div>
-      <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Pago en efectivo o transferencia: anticipo para apartar y el resto al recibir.</span></div>
-      <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Si una pieza llega con defecto de fabricación, la reimprimimos sin costo.</span></div>
-      <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Negocio local: te entregamos en persona.</span></div>
+  <section>
+    <div class="dos">
+      <div aria-labelledby="t-ent">
+        <h2 id="t-ent">Entregas en domingo</h2>
+        <p class="nota-ent" id="ent-nota">Pedido mínimo de <b>$100</b>, combinando las piezas que quieras. Desde <b>$200</b> la entrega es gratis en cualquiera de nuestros puntos.</p>
+        <ul class="puntos" id="puntos">
+          <li>Senderos del Pedregal<small class="g">Siempre gratis</small></li>
+          <li>Puente de entrada de El Pedregal<small class="g">Siempre gratis</small></li>
+          <li>Entrada de Real Castilla<small>Gratis desde $200</small></li>
+          <li>Huehuetoca Centro (Quiosco Municipal)<small>Gratis desde $200</small></li>
+          <li>Plaza Cañada (Santa Teresa)<small>Gratis desde $200</small></li>
+          <li>(Conejos) Gasolinera Pemex, carretera Jorobas–Tula<small>Gratis desde $200</small></li>
+        </ul>
+        <p class="dias">Lo que tenemos listo y pides a más tardar el sábado, te lo entregamos ese domingo. Las piezas sobre pedido, el domingo siguiente a tu anticipo.</p>
+      </div>
+      <div aria-labelledby="t-conf">
+        <h2 id="t-conf">Compra con confianza</h2>
+        <div class="confianza">
+          <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Cotización por escrito con folio, precio y fecha de entrega.</span></div>
+          <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Pagas en efectivo o transferencia: anticipo para apartar y el resto al recibir.</span></div>
+          <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Si una pieza llega con defecto de fabricación, la reimprimimos sin costo.</span></div>
+          <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Negocio local: te entregamos en persona.</span></div>
+        </div>
+      </div>
     </div>
   </section>
 
   <footer>
     <nav aria-label="Redes">
-      <a data-goatcounter-click="wa-pie" href="https://wa.me/5217732675646" target="_blank" rel="noopener">WhatsApp</a>
+      <a data-goatcounter-click="wa-pie" href="https://wa.me/5217732675646" target="_blank" rel="noopener">WhatsApp 773 267 5646</a>
       <a data-goatcounter-click="fb-pie" href="https://www.facebook.com/profile.php?id=61585858727985" target="_blank" rel="noopener">Facebook</a>
-      <a data-goatcounter-click="ig-pie" href="https://www.instagram.com/vant.3d/" target="_blank" rel="noopener">Instagram</a>
+      <a data-goatcounter-click="ig-pie" href="https://www.instagram.com/vant.3d/" target="_blank" rel="noopener">Instagram @vant.3d</a>
     </nav>
     Vant Impresión 3D · Huehuetoca, Estado de México
   </footer>
 </main>
 <script>
-/* Los puntos y montos salen del mismo productos.json que el catálogo */
+/* Los puntos y montos salen del mismo productos.json que el catálogo (lo publica el ERP) */
 fetch("productos.json?v=" + Date.now(), { cache: "no-store" }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
   var mx = function (v) { return "$" + Math.round(Number(v)).toLocaleString("es-MX"); };
-  /* Estadísticas de visitas y clics (GoatCounter), si hay código en el ERP */
   if (j.gc && /^[a-z0-9-]+$/.test(j.gc)) { var sc = document.createElement("script"); sc.async = true; sc.src = "https://gc.zgo.at/count.js"; sc.setAttribute("data-goatcounter", "https://" + j.gc + ".goatcounter.com/count"); document.head.appendChild(sc); }
   var min = Number(j.minPed) || 100, gr = Number(j.gratis) || 200;
   var nota = document.getElementById("ent-nota"); nota.innerHTML = "";

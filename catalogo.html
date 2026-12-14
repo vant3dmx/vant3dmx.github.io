@@ -68,6 +68,12 @@ input,select,textarea{display:block;width:100%;margin-top:4px;padding:11px;borde
 .al{color:var(--wn);font-size:14px;min-height:20px;margin:0 0 10px}
 .send{display:block;width:100%;background:var(--wa);color:#fff;border:0;border-radius:10px;padding:14px;font-weight:700;font-size:16px}
 .send:disabled{background:var(--sf2);color:var(--mu);cursor:not-allowed}
+.tipos{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.tipos label{margin:0;color:var(--tx)}
+.tipos input{position:absolute;opacity:0;width:1px;height:1px}
+.tipos span{display:inline-block;padding:8px 13px;border:1px solid var(--ln);border-radius:20px;background:var(--bg);font-size:14px;cursor:pointer}
+.tipos input:checked+span{border-color:var(--ac);background:rgba(31,166,230,.14);color:#fff}
+.tipos input:focus-visible+span{outline:2px solid var(--ac);outline-offset:2px}
 .sec{display:block;width:100%;background:var(--sf2);border:1px solid var(--ln);border-radius:10px;padding:12px;font-weight:600;margin-top:6px}
 
 /* Barra fija con el carrito en celular */
@@ -107,10 +113,15 @@ footer a{color:var(--ac)}
 
   <section class="esp" aria-labelledby="t-esp">
     <h3 id="t-esp">¿Buscas algo a tu medida?</h3>
-    <p class="mu" style="margin-bottom:12px">Nombres, logos, recuerdos para eventos o refacciones. Te cotizamos por WhatsApp; las piezas personalizadas se entregan el domingo siguiente a tu anticipo, y las económicas (menos de $100 c/u) se hacen desde <span id="lote">20</span> piezas.</p>
-    <label>Qué necesitas<textarea id="m" rows="3" maxlength="300" placeholder="Ej. 30 llaveros con nombre para XV años, o la tapa de mi licuadora de 8 cm"></textarea></label>
+    <p class="mu" style="margin-bottom:12px">Te cotizamos por WhatsApp. Las piezas personalizadas se entregan el domingo siguiente a tu anticipo, y las económicas (menos de $100 c/u) se hacen desde <span id="lote">20</span> piezas.</p>
+    <div class="tipos" role="radiogroup" aria-label="Para qué es">
+      <label><input type="radio" name="tp" value="evento" checked><span>Para un evento</span></label>
+      <label><input type="radio" name="tp" value="negocio"><span>Para mi negocio</span></label>
+      <label><input type="radio" name="tp" value="medida"><span>Refacción o pieza</span></label>
+    </div>
+    <label>Qué necesitas<textarea id="m" rows="3" maxlength="300" placeholder="Ej. 30 llaveros con nombre para XV años"></textarea></label>
     <button class="sec" type="button" id="esp">Cotizar por WhatsApp</button>
-    <p class="mu" style="margin-top:8px">Si es una refacción, manda una foto con una regla o cinta métrica en el chat.</p>
+    <p class="mu" style="margin-top:8px" id="tip">En el chat puedes mandarnos fotos de referencia.</p>
   </section>
 </main>
 <div class="cart" id="cart" hidden><span id="cartTxt"></span><button type="button" id="cartGo">Ver pedido</button></div>
@@ -202,7 +213,7 @@ function render() {
     b.appendChild(el("span", "pr", mx(x.p) + (x.min > 1 ? " c/u" : "")));
     var d = (x.min > 1 ? "Desde " + x.min + " piezas. " : "") + (x.d || "");
     if (d) b.appendChild(el("p", "mu", d));
-    b.appendChild(el("span", x.st > 0 ? "tag ya" : "tag ped", x.st > 0 ? "Hay " + x.st + " listas" : "Sobre pedido"));
+    b.appendChild(el("span", x.st > 0 ? "tag ya" : "tag ped", x.st > 1 ? "Hay " + x.st + " listas" : x.st === 1 ? "Queda 1 lista" : "Sobre pedido"));
     var s = el("div", "step");
     var m = el("button", "", "−"); m.type = "button"; m.setAttribute("aria-label", "Quitar un " + x.n);
     var o = el("output", "", "0"); o.id = "o" + i; o.setAttribute("aria-live", "polite");
@@ -271,11 +282,20 @@ $("f").onsubmit = function (e) {
   ev("pedido-enviado", "Envió pedido de " + v.pz + " piezas");
   window.open("https://wa.me/" + D.wa + "?text=" + encodeURIComponent(t), "_blank", "noopener");
 };
+var TIPOS = {
+  evento: { ph: "Ej. 30 llaveros con nombre para XV años", tip: "En el chat puedes mandarnos fotos de referencia.", t: "quiero cotizar piezas para un evento" },
+  negocio: { ph: "Ej. 50 llaveros con el logo de mi tienda, o un letrero con QR para mi mostrador", tip: "En el chat mándanos tu logo (de preferencia en buena calidad).", t: "tengo un negocio y quiero cotizar piezas con mi logo" },
+  medida: { ph: "Ej. la tapa de mi licuadora, de 8 cm de diámetro", tip: "Manda una foto con una regla o cinta métrica al lado de la pieza.", t: "necesito una refacción o pieza a mi medida" }
+};
+function tipo() { var r = document.querySelector('input[name="tp"]:checked'); return r ? r.value : "evento"; }
+Array.prototype.forEach.call(document.querySelectorAll('input[name="tp"]'), function (r) {
+  r.onchange = function () { var x = TIPOS[tipo()]; $("m").placeholder = x.ph; $("tip").textContent = x.tip; };
+});
 $("esp").onclick = function () {
   var m = $("m").value.trim();
   if (!m) { $("m").focus(); return; }
-  ev("cotizar-medida", "Pidió cotización a la medida");
-  var t = "Hola VANT, quiero cotizar una pieza a mi medida" + ($("n").value.trim() ? " (soy " + $("n").value.trim() + ")" : "") + ":\n" + m;
+  ev("cotizar-" + tipo(), "Pidió cotización: " + tipo());
+  var t = "Hola VANT, " + TIPOS[tipo()].t + ($("n").value.trim() ? " (soy " + $("n").value.trim() + ")" : "") + ":\n" + m;
   window.open("https://wa.me/" + D.wa + "?text=" + encodeURIComponent(t), "_blank", "noopener");
 };
 
